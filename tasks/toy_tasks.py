@@ -76,4 +76,27 @@ def make_toy_tasks(nx=4, ny=4, dtype=torch.float64):
         )
     )
 
+    tasks.append(
+        VoltageTask(
+            name="A_left_to_right_conflict",
+            fixed_voltages={
+                node_id(0, 1, nx): 1.0,
+                node_id(nx - 1, 1, nx): 0.0,
+            },
+            readout_nodes=[c1, c2, c3, c4],
+            target=torch.tensor([0.20, 0.75, 0.30, 0.70], dtype=dtype),
+        )
+    )
+
+    tasks.append(
+        VoltageTask(
+            name="B_bottom_to_top_conflict",
+            fixed_voltages={
+                node_id(1, 0, nx): 1.0,
+                node_id(1, ny - 1, nx): 0.0,
+            },
+            readout_nodes=[c1, c2, c3, c4],
+            target=torch.tensor([0.25, 0.35, 0.75, 0.65], dtype=dtype),
+        )
+    )
     return tasks
